@@ -1,0 +1,221 @@
+% Auto-generated Appendix tables from full_results.json & cert_bundle.json
+
+\newcommand{\TableAppDistinctAllW}{%
+\begin{table*}[t]
+  \centering
+  \setlength{\abovecaptionskip}{2pt}\setlength{\belowcaptionskip}{2pt}
+  \caption{Distinct-user RMSE across $W \in \{7,30,90\}$ (\texttt{Standard}, $\bar{\rho}/3$, $m{=}5$, $N_{\mathrm{trial}}{=}200$ raw trials). \texttt{W90-Matched} vs.\ \texttt{Single-Window-Opt} is matched on analytical RMSE ($100.72$ vs.\ $100.75$); unpaired 420d batches incur $\gamma_{90}{=}0.85$ SE $0.26\text{--}0.29$ (leading to earlier $100.9$ vs.\ $100.6$), whereas CRN-paired runs span diffs $-0.034$ to $-0.004$ (max diff $0.034$, four-log mean $100.59$ vs.\ $100.60$).}
+  \label{tab:app_distinct_all}
+  \scriptsize
+  \renewcommand{\arraystretch}{0.89}
+  \setlength{\tabcolsep}{3.2pt}
+  \begin{tabular}{@{}l ccc ccc ccc ccc@{}}
+    \toprule
+    \rowcolor{tblhdr}
+      &
+      \multicolumn{3}{c}{\texttt{WildChat-4.8M}} &
+      \multicolumn{3}{c}{\texttt{StackOverflow-Posts}} &
+      \multicolumn{3}{c}{\texttt{Amazon-Reviews-2023}} &
+      \multicolumn{3}{c}{\texttt{MovieLens-32M}} \\
+      \cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}\cmidrule(lr){11-13}
+    \rowcolor{tblhdr}
+      \multirow{-2}{*}{\textbf{Mechanism}} & \textbf{W=7} & \textbf{W=30} & \textbf{W=90} & \textbf{W=7} & \textbf{W=30} & \textbf{W=90} & \textbf{W=7} & \textbf{W=30} & \textbf{W=90} & \textbf{W=7} & \textbf{W=30} & \textbf{W=90} \\
+    \midrule
+    \rowcolor{tblhl} \textbf{RLL-DP Min-Sum-MSE (Ours)} & 88.9 & 97.7 & 112.4 & 88.7 & 98.0 & 111.8 & 88.7 & 97.7 & 112.3 & 88.7 & 98.1 & 112.1 \\
+    RLL-DP W90-Matched & 112.8 & 103.3 & 101.0 & 112.5 & 103.4 & 101.4 & 112.8 & 103.3 & 100.7 & 113.0 & 103.9 & 100.5 \\
+    Single+Sparse3Tap & 113.9 & 106.2 & 100.2 & 114.0 & 106.3 & 101.2 & 113.6 & 106.0 & 100.2 & 114.0 & 105.9 & 100.9 \\
+    Single-Window-Opt & 120.5 & 106.2 & 100.2 & 120.5 & 106.3 & 101.2 & 120.6 & 106.0 & 100.2 & 120.3 & 105.9 & 100.9 \\
+    Single-Window-Equal & 140.9 & 103.4 & 131.5 & 140.8 & 103.5 & 132.5 & 140.8 & 103.7 & 131.1 & 140.8 & 103.4 & 131.7 \\
+    Daily-Snapshots & 141.3 & 203.5 & 267.9 & 141.6 & 203.1 & 268.1 & 141.6 & 203.3 & 268.4 & 141.3 & 203.1 & 268.2 \\
+    Tree-2l (GLS) & 432.4 & 372.5 & 325.3 & 436.2 & 378.5 & 315.8 & 437.8 & 378.0 & 323.0 & 442.6 & 371.0 & 312.8 \\
+    Jain-Flippancy & 581.7 & 480.4 & 403.1 & 567.7 & 478.2 & 399.5 & 582.8 & 478.3 & 401.1 & 579.6 & 477.8 & 399.2 \\
+    BLT Prefix-Sum & 827.5 & 1{,}159.8 & 1{,}597.8 & 829.9 & 1{,}161.2 & 1{,}602.8 & 833.0 & 1{,}163.5 & 1{,}598.3 & 828.7 & 1{,}158.8 & 1{,}602.0 \\
+    W-BD-30 & 199.2 & 207.7 & 229.8 & 188.6 & 265.1 & 227.7 & 225.0 & 242.0 & 266.4 & 163.1 & 162.0 & 163.1 \\
+    W-BA-30 & 552.6 & 535.9 & 366.2 & 189.3 & 296.5 & 236.6 & 257.7 & 264.0 & 258.3 & 140.0 & 140.1 & 139.3 \\
+    Periodic-Snap & 7{,}708.5 & 11{,}098.9 & 30{,}263.7 & 282.0 & 553.1 & 1{,}345.7 & 757.1 & 805.8 & 2{,}961.8 & 67.1 & 78.2 & 109.8 \\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+}
+
+\newcommand{\TableAppPopAndTopkBias}{%
+\begin{table*}[t]
+  \centering
+  \setlength{\abovecaptionskip}{2pt}\setlength{\belowcaptionskip}{2pt}
+  \caption{Left: Subgroup population sweep at $W{=}30$ with PAVA ($N{=}100\text{--}1{,}000$ $100\%$ MRE reflects clipping to zero below the floor). Right: Deterministic Top-$k$ ($W{=}30$) proxy divergence across multi-category traces ($B_{\mathrm{cat}} \in \{2,4,8\}$).}
+  \label{tab:app_pop_topk}
+  \scriptsize
+  \renewcommand{\arraystretch}{0.89}
+  \setlength{\tabcolsep}{3.4pt}
+  \begin{tabular}{@{}lrrrr@{\quad\vline\quad}lccc@{}}
+    \toprule
+    \rowcolor{tblhdr}
+    \textbf{Trace / $N$} & \textbf{30d-Act/svc} & \textbf{Viol.\ Pre$\to$0} & \textbf{MRE Pre$\to$PAVA} & \textbf{Joint Var.\ Chg.} & \textbf{Multi-Cat Trace} & \textbf{$B_{\mathrm{cat}}$} & \textbf{Proxy-vs-Ex / Ex-vs-Raw} & \textbf{Det.\ Top-3 Match} \\
+    \midrule
+    \texttt{WildChat} 100 & 1.4 & 97.2\%$\to$0\% & 4043.61\%$\to$100.00\% & -63.6\% & \texttt{StackOverflow} (13.3\%) & $B{=}2$ & 23.1 / 32.3 & 100.0\% \\
+    \texttt{WildChat} 1{,}000 & 14.2 & 95.6\%$\to$0\% & 914.44\%$\to$100.00\% & -62.0\% & \texttt{StackOverflow} (13.3\%) & $B{=}4$ & 34.7 / 9.7 & 100.0\% \\
+    \texttt{WildChat} 10{,}000 & 142.3 & 86.8\%$\to$0\% & 93.54\%$\to$71.79\% & -52.7\% & \texttt{StackOverflow} (13.3\%) & $B{=}8$ & 39.1 / 1.8 & 100.0\% \\
+    \texttt{WildChat} 100{,}000 & 1,428.2 & 57.5\%$\to$0\% & 9.38\%$\to$9.11\% & -34.2\% & \texttt{Amazon} (14.3\%) & $B{=}2$ & 183.6 / 117.0 & 99.7\% \\
+    \texttt{WildChat} 895{,}148 & 12,911.8 & 52.2\%$\to$0\% & 1.00\%$\to$0.98\% & -31.6\% & \texttt{Amazon} (14.3\%) & $B{=}4$ & 52.6 / 16.9 & 100.0\% \\
+    \texttt{StackOverflow} 100 & 2.6 & 97.1\%$\to$0\% & 2470.92\%$\to$122.23\% & -63.9\% & \texttt{Amazon} (14.3\%) & $B{=}8$ & 66.0 / 5.7 & 99.9\% \\
+    \texttt{StackOverflow} 1{,}000 & 25.4 & 93.8\%$\to$0\% & 276.09\%$\to$100.00\% & -59.9\% & \texttt{MovieLens} (78.8\%) & $B{=}2$ & 95.9 / 25.4 & 100.0\% \\
+    \texttt{StackOverflow} 10{,}000 & 260.1 & 35.3\%$\to$0\% & 26.65\%$\to$25.50\% & -16.2\% & \texttt{MovieLens} (78.8\%) & $B{=}4$ & 55.4 / 8.0 & 100.0\% \\
+    \texttt{StackOverflow} 100{,}000 & 2,674.7 & 0.0\%$\to$0\% & 2.56\%$\to$2.56\% & -0.0\% & \texttt{MovieLens} (78.8\%) & $B{=}8$ & 46.4 / 2.2 & 100.0\% \\
+    \texttt{StackOverflow} 1{,}007{,}232 & 27,380.5 & 0.0\%$\to$0\% & 0.25\%$\to$0.25\% & +0.0\% &  & & &  \\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+}
+
+\newcommand{\TableAppSysAndQ}{%
+\begin{table*}[t]
+  \centering
+  \setlength{\abovecaptionskip}{2pt}\setlength{\belowcaptionskip}{2pt}
+  \caption{Top: denominator $q$ sweep, $W{=}30$ LTI spectral gap, and sparse verification in C++17 over $6.04\text{M}$ states. Bottom: Native C++17 streaming benchmarks reporting OS-level \texttt{PeakWorkingSetSize} RSS, throughput on 16 threads, tail latency, atomic CRC64 checkpointing, real-trace runs (\texttt{MovieLens-32M} over three windows; \texttt{Amazon-2023} across three families over 511 days), and 420-day crash recovery.}
+  \label{tab:app_sys_q}
+  \scriptsize
+  \renewcommand{\arraystretch}{0.89}
+  \setlength{\tabcolsep}{3.6pt}
+  \begin{tabular}{@{}ccc@{\quad\vline\quad}lcc@{\quad\vline\quad}ll@{}}
+    \toprule
+    \rowcolor{tblhdr}
+    \textbf{Den.\ $q$} & \textbf{Grid $\gamma^*$} & \textbf{RMSE} & \textbf{$W{=}30$ Filter} & \textbf{RMSE} & \textbf{vs.\ Ref.\ LB} & \textbf{C++17 Sparse (0,1,7) Closure} & \textbf{Metric / Status} \\
+    \midrule
+    10 & (0.50,0.80,0.80) & 176.24 & Order-1 ($d{=}1$) & 46.25 & +32.1\% & Reachable / Total States & 20,041 / 6,036,849 ($1.5\times 10^{-15}$ vs.\ Py) \\
+    20 & (0.55,0.75,0.85) & 173.37 & Order-2 ($d{=}2$) & 44.39 & +26.8\% & 16T Certify Time / Peak RSS & 7.64s / 316.5 MB \\
+    50 & (0.52,0.76,0.86) & 173.40 & Num.\ Spectral Ref.\ LB & 35.01 & 0.0\% & Uniform vs.\ CA Local Gain & 172.76 (-0.7\%) vs.\ 148.91/149.31 (-0.0\% local) \\
+    100 & (0.53,0.76,0.85) & 173.31 & -- & -- & -- & Integer Cert ($K_{\mathrm{int}}{=}10^{{14}}$) & 0 violations (max edge res -942 / -949) \\
+    \bottomrule
+  \end{tabular}
+  \vspace{3pt}
+  \setlength{\tabcolsep}{3.4pt}
+  \begin{tabular}{@{}l rrrrrr@{}}
+    \toprule
+    \rowcolor{tblhdr}
+    \textbf{C++17 Streaming Benchmark ($m{=}5$, Real OS RSS)} & \textbf{OS Peak RSS} & \textbf{State Payload} & \textbf{1T / 16T (M ev/s)} & \textbf{16T Scale / Note} & \textbf{P50 / P99 (ms/d)} & \textbf{Ckpt Write / Restore} \\
+    \midrule
+    Distinct 1B \texttt{uint8} ($N=10^5$, 2\% DAU) & 5.45 MiB & 0.48 MiB & 8.07 / \textbf{13.08} & \textbf{1.62$\times$ 16T} & 0.15 / 0.24 & 7.3 ms / 1.1 ms \\
+    Distinct 1B \texttt{uint8} ($N=10^6$, 2\% DAU) & 10.08 MiB & 4.77 MiB & 6.84 / \textbf{29.58} & \textbf{4.33$\times$ 16T} & 0.65 / 0.89 & 17.6 ms / 11.0 ms \\
+    Distinct 1B \texttt{uint8} ($N=10^7$, 2\% DAU) & 55.58 MiB & 47.68 MiB & 6.80 / \textbf{37.05} & \textbf{5.45$\times$ 16T} & 5.24 / 7.20 & 364.3 ms / 105.9 ms \\
+    \rowcolor{tblhl} Distinct 1B \texttt{uint8} ($N=10^8$, 2\% DAU) & 502.04 MiB & 476.84 MiB & 6.28 / \textbf{36.35} & \textbf{5.79$\times$ 16T} & 54.64 / 65.40 & 1526.5 ms / 1087.7 ms \\
+    \midrule
+    \rowcolor{tblhl} \textbf{MovieLens-32M Compact (3W)} ($B_{\mathrm{cat}}{=}4$, 16T) & \textbf{11.33 MiB} & 3.75 MiB & 0.79 / \textbf{2.29} & 11.5$\times$ RSS saving & 0.257 / 0.348 & Total 0.133s (0 diff) \\
+    MovieLens-32M Dense Ring (3W) ($B_{\mathrm{cat}}{=}4$, 16T) & 130.26 MiB & 122.67 MiB & 0.44 / 1.73 & Baseline (Ring) & 0.341 / 0.482 & Total 0.176s (0 diff) \\
+    \rowcolor{tblhl} \textbf{Amazon-2023 Full (511d, 3 Fam.)} (1.58M usr, 7.88M ev) & 639.10 MiB & 517.68 MiB & 0.31 / \textbf{1.00} & 3.24$\times$ 16T scale & 15.93 / 18.97 & Total \textbf{7.91s} (0 diff) \\
+    420d Crash Recovery (crash d199, .tmp + 3 replays) & CRC64=True & 3.81 MiB & -- & 100\% Bit-Exact & -- & 15.0 ms / 9.58 ms \\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+}
+
+\newcommand{\TableAppCertificates}{%
+\begin{table*}[t]
+  \centering
+  \setlength{\abovecaptionskip}{2pt}\setlength{\belowcaptionskip}{2pt}
+  \caption{Exact integer verification parameters (scaled by $K_{\mathrm{int}}{=}10^{14}$; \texttt{Standard}, $m{=}5$, $q{=}20$; top) and three-family composition under \texttt{Curve-Aware 50/50} vs.\ Uniform $\bar{\rho}/3$ (bottom; $0$ violations across $h \in [1,365]$ and tail; $\sigma$ rounded for display, sampler uses \texttt{float64}; $\mathrm{bdg}_{\mathrm{int}} - \mathrm{cost}_{\mathrm{int}} \ge 0$).}
+  \label{tab:app_certs}
+  \scriptsize
+  \renewcommand{\arraystretch}{0.89}
+  \setlength{\tabcolsep}{3.2pt}
+  \begin{tabular}{@{}llll@{}}
+    \toprule
+    \rowcolor{tblhdr}
+    \textbf{Query Family / Config} & \textbf{Rational / Calibrated Params} & \textbf{Noise Scales ($\sigma$, \texttt{float64})} & \textbf{Exact \& Integer Certificate Invariants ($K_{\mathrm{int}}{=}10^{14}$)} \\
+    \midrule
+    \textbf{Distinct Min-Sum-MSE ($m{=}5$)} & $p/q{=}(11,15,17)/20$ & (74.2047, 64.7743, 59.0691) & Joint=173.37; $\lambda_{\mathrm{int}}=23463208898$; edge\_res$=-999$; slack$=+5{,}821$ \\
+    \textbf{Distinct W90-Matched ($m{=}5$)} & $p/q{=}(11,15,17)/20$ & (94.1238, 68.3853, 53.0552) & Joint=183.12; $W{=}(112.70,103.39,100.72)$; edge\_res$=-999$; viol$=0$ \\
+    \textbf{Distinct Curve-Aware 50/50} & $p/q{=}(10,16,16)/20$ & (74.1510, 50.8953, 52.8794) & Joint=149.31; $\lambda_{\mathrm{int}}=24592787515$; viol$=0$ \\
+    \textbf{Dist.+Add.\ ($8{,}281$ st., Static / CA / Mid)} & Mid $p/q{=}(11,16,16)/20$; BF err $=0.00$ & Mid Joint=138.74; Dual-Win $C\in\{5..50\}$ & edge\_res$=-999/-999$; mid slack$=+18{,}580$; viol$=0$ \\
+    \textbf{C++17 Sparse (0,1,7) 6.04M st.} & $(-11,1,15,17)/20$; CA $(10,15,17)/20$ & Joint: 172.76 vs.\ 148.91/149.31 & edge\_res$=-942/-949$; RSS 316.5 MB; viol$=0$ \\
+    \textbf{Top-$k$ ($B_{\mathrm{cat}}{=}4$) Static / CA} & $p/q{=}(5,11,15)/20$ vs $(5,12,15)/20$ & $W{=}30$: 171.34 vs 140.15 & RMSE $205.16 \to 175.18$; $1..995$ viol$=0/0$, min slack$=+6{,}657/+9{,}588$ \\
+    \textbf{Direct Daily Additive / PeGaSus-SVT} & $C{=}50$; $\theta \in \{0.50,0.67,0.80\}$ & $\sigma_0(5)=4854.32$; $\sigma_{\mathrm{pert}}(30)=249.1$ & Add.\ $w{=}30$: 26,588.21; PeGaSus viol$=0/0/0$ \\
+    \bottomrule
+  \end{tabular}
+  \vspace{3pt}
+  \begin{tabular}{@{}c rrr r c r@{}}
+    \toprule
+    \rowcolor{tblhdr}
+    \textbf{Horizon / Slope} & \textbf{CA Distinct} & \textbf{CA Top-$k$} & \textbf{Additive} & \textbf{CA Sum (Util.)} & \textbf{Uniform Util.} & \textbf{Int.\ Slack ($+\,\mathrm{bdg}_{\mathrm{int}}-\mathrm{sum}_{\mathrm{int}}$)} \\
+    \midrule
+    $h=1$ & 0.008602 & 0.007522 & 0.000265 & 0.016389 (93.8\%) & 65.1\% & +107{,}982{,}217{,}216 \\
+    $h=2$ & 0.008790 & 0.007920 & 0.000530 & 0.017240 (92.1\%) & 64.4\% & +148{,}097{,}360{,}509 \\
+    $h=7$ & 0.009730 & 0.010092 & 0.001857 & 0.021679 (86.8\%) & 63.5\% & +330{,}516{,}986{,}600 \\
+    $h=30$ & 0.015249 & 0.013820 & 0.007957 & 0.037026 (95.8\%) & 79.3\% & +161{,}810{,}152{,}063 \\
+    $h=90$ & 0.029922 & 0.024935 & 0.023871 & 0.078728 (92.8\%) & 80.8\% & +610{,}355{,}539{,}271 \\
+    $h=365$ & 0.097693 & 0.079731 & 0.096809 & 0.274233 (90.3\%) & 81.2\% & +2{,}941{,}356{,}052{,}304 \\
+    \rowcolor{tblhl} \textbf{Tail ($h \ge 365$)} & 0.00024593 & 0.00019446 & 0.00026523 & 0.00070561 (88.7\%) & 80.8\% & +9{,}007{,}705{,}408 \\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+}
+
+\newcommand{\TableAppTopkAddFull}{%
+\begin{table*}[t]
+  \centering
+  \setlength{\abovecaptionskip}{2pt}\setlength{\belowcaptionskip}{2pt}
+  \caption{Complete Top-$k$ ($W{=}30, k{=}3$, including full JSD) and per-service additive evaluations ($w{=}30, m{=}5$, including full baseline MREs across all $C \in \{5, 10, 20, 50\}$) omitted for space from Table~\ref{tab:topk_additive}.}
+  \label{tab:app_topk_add_full}
+  \scriptsize
+  \renewcommand{\arraystretch}{0.89}
+  \setlength{\tabcolsep}{3.6pt}
+  \begin{tabular}{@{}ll rrrr@{}}
+    \toprule
+    \rowcolor{tblhdr}
+    \textbf{Log (30d Multi-Cat \%)} & \textbf{Top-$k$ Mechanism} & \textbf{Precision@3} & \textbf{NDCG@3} & \textbf{JSD} & \textbf{Count RMSE (RMS Bias/Noise RMSE) [MRE]} \\
+    \midrule
+    \multirow{5}{*}{\texttt{StackOverflow} (13.3\%)} & Compact Decayed $O(|\mathcal{A}|)$ ($B_{\mathrm{cat}}{=}2$) & 100.0\% & 1.0000 & 0.00023 & 195.9 (50.8/189.2) [3.46\%] \\
+     & \cellcolor{tblhl} \textbf{Compact Decayed $O(|\mathcal{A}|)$ ($B_{\mathrm{cat}}{=}4$)} & \cellcolor{tblhl} 100.0\% & \cellcolor{tblhl} 1.0000 & \cellcolor{tblhl} 0.00027 & \cellcolor{tblhl} 208.1 (36.9/204.8) [3.74\%] \\
+     & Exact-Window + Throttle $O(W|\mathcal{A}|)$ ($B_{\mathrm{cat}}{=}4$) & 100.0\% & 1.0000 & 0.00027 & 205.4 (9.7/205.2) [3.73\%] \\
+     & Compact Decayed $O(|\mathcal{A}|)$ ($B_{\mathrm{cat}}{=}8$) & 100.0\% & 1.0000 & 0.00033 & 230.9 (38.8/227.6) [4.16\%] \\
+     & Swap-Daily ($\gamma{=}0, B_{\mathrm{cat}}{=}4$) & 100.0\% & 1.0000 & 0.00064 & 317.2 (9.7/317.1) [5.78\%] \\
+    \midrule
+    \multirow{5}{*}{\texttt{Amazon} (14.3\%)} & Compact Decayed $O(|\mathcal{A}|)$ ($B_{\mathrm{cat}}{=}2$) & 99.8\% & 1.0000 & 0.00035 & 274.6 (199.0/189.3) [1.78\%] \\
+     & \cellcolor{tblhl} \textbf{Compact Decayed $O(|\mathcal{A}|)$ ($B_{\mathrm{cat}}{=}4$)} & \cellcolor{tblhl} 99.8\% & \cellcolor{tblhl} 1.0000 & \cellcolor{tblhl} 0.00038 & \cellcolor{tblhl} 213.3 (57.9/205.3) [1.55\%] \\
+     & Exact-Window + Throttle $O(W|\mathcal{A}|)$ ($B_{\mathrm{cat}}{=}4$) & 99.8\% & 1.0000 & 0.00038 & 206.0 (16.9/205.3) [1.49\%] \\
+     & Compact Decayed $O(|\mathcal{A}|)$ ($B_{\mathrm{cat}}{=}8$) & 99.8\% & 1.0000 & 0.00044 & 237.2 (66.3/227.7) [1.71\%] \\
+     & Swap-Daily ($\gamma{=}0, B_{\mathrm{cat}}{=}4$) & 99.7\% & 1.0000 & 0.00066 & 317.2 (16.9/316.8) [2.28\%] \\
+    \midrule
+    \multirow{5}{*}{\texttt{MovieLens} (78.8\%)} & Compact Decayed $O(|\mathcal{A}|)$ ($B_{\mathrm{cat}}{=}2$) & 93.7\% & 0.9797 & 0.05793 & 207.2 (84.4/189.2) [173.26\%] \\
+     & \cellcolor{tblhl} \textbf{Compact Decayed $O(|\mathcal{A}|)$ ($B_{\mathrm{cat}}{=}4$)} & \cellcolor{tblhl} 94.7\% & \cellcolor{tblhl} 0.9785 & \cellcolor{tblhl} 0.06004 & \cellcolor{tblhl} 212.9 (56.3/205.3) [186.22\%] \\
+     & Exact-Window + Throttle $O(W|\mathcal{A}|)$ ($B_{\mathrm{cat}}{=}4$) & 98.4\% & 0.9881 & 0.05628 & 205.0 (8.0/204.8) [183.27\%] \\
+     & Compact Decayed $O(|\mathcal{A}|)$ ($B_{\mathrm{cat}}{=}8$) & 94.2\% & 0.9746 & 0.06540 & 232.0 (46.6/227.3) [204.64\%] \\
+     & Swap-Daily ($\gamma{=}0, B_{\mathrm{cat}}{=}4$) & 92.2\% & 0.9558 & 0.08636 & 316.7 (8.0/316.6) [282.76\%] \\
+    \bottomrule
+  \end{tabular}
+  \vspace{4pt}
+  \setlength{\tabcolsep}{3.4pt}
+  \begin{tabular}{@{}lc cc cc cc cc@{}}
+    \toprule
+    \rowcolor{tblhdr}
+      & & \multicolumn{2}{c}{\textbf{Direct Daily Noise (Lemma~\ref{lem:add_young})}} & \multicolumn{2}{c}{\textbf{Tree-2l (GLS)}} & \multicolumn{2}{c}{\textbf{Banded-MF ($b{=}8$)}} & \multicolumn{2}{c}{\textbf{W-BD-30}} \\
+    \cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}
+    \rowcolor{tblhdr}
+    \multirow{-2}{*}{\textbf{Trace}} & \multirow{-2}{*}{\textbf{Clip $C$}} & \textbf{RMSE (RMS Bias)} & \textbf{MRE} & \textbf{RMSE} & \textbf{MRE} & \textbf{RMSE} & \textbf{MRE} & \textbf{RMSE} & \textbf{MRE} \\
+    \midrule
+    \multirow{4}{*}{\texttt{WildChat}} & 5 & \textbf{10{,}542.8} (10{,}207.5) & \textbf{123.05\%} & 10{,}740.6 & 151.97\% & 10{,}605.0 & 131.01\% & 11{,}252.0 & 181.87\% \\
+     & 10 & \textbf{10{,}358.4} (8{,}875.0) & \textbf{236.37\%} & 11{,}098.0 & 307.18\% & 10{,}569.9 & 254.25\% & 12{,}421.1 & 365.17\% \\
+     & 20 & \textbf{13{,}266.7} (7{,}978.7) & \textbf{474.29\%} & 15{,}468.8 & 620.37\% & 13{,}832.8 & 504.52\% & 18{,}975.4 & 732.16\% \\
+     & 50 & \textbf{27{,}747.5} (7{,}095.5) & \textbf{1194.29\%} & 33{,}917.5 & 1487.02\% & 29{,}466.7 & 1252.92\% & 43{,}253.2 & 1810.38\% \\
+    \midrule
+    \multirow{4}{*}{\texttt{StackOverflow}} & 5 & \textbf{2{,}803.1} (867.8) & \textbf{4.00\%} & 3{,}436.3 & 4.89\% & 2{,}981.8 & 4.25\% & 4{,}518.5 & 6.07\% \\
+     & 10 & \textbf{5{,}289.1} (212.7) & \textbf{7.50\%} & 6{,}631.6 & 9.37\% & 5{,}670.8 & 8.04\% & 8{,}650.6 & 11.50\% \\
+     & 20 & \textbf{10{,}772.7} (29.8) & \textbf{15.21\%} & 13{,}342.1 & 18.94\% & 11{,}480.7 & 16.29\% & 17{,}034.1 & 22.72\% \\
+     & 50 & \textbf{26{,}965.7} (0.0) & \textbf{38.44\%} & 33{,}288.0 & 47.27\% & 28{,}398.6 & 40.08\% & 42{,}265.0 & 56.13\% \\
+    \midrule
+    \multirow{4}{*}{\texttt{Amazon}} & 5 & \textbf{6{,}507.9} (5{,}936.3) & \textbf{4.77\%} & 6{,}803.3 & 5.09\% & 6{,}580.1 & 4.87\% & 7{,}277.2 & 5.49\% \\
+     & 10 & \textbf{5{,}503.6} (1{,}738.8) & \textbf{4.34\%} & 6{,}875.6 & 5.50\% & 5{,}981.9 & 4.77\% & 8{,}661.8 & 6.55\% \\
+     & 20 & \textbf{10{,}783.0} (416.8) & \textbf{8.56\%} & 13{,}378.1 & 10.69\% & 11{,}339.0 & 9.05\% & 16{,}790.7 & 12.90\% \\
+     & 50 & \textbf{26{,}636.9} (52.7) & \textbf{21.47\%} & 33{,}387.6 & 26.74\% & 28{,}507.3 & 22.74\% & 42{,}386.8 & 32.10\% \\
+    \midrule
+    \multirow{4}{*}{\texttt{MovieLens}} & 5 & \textbf{11{,}585.0} (11{,}280.6) & \textbf{62.90\%} & 11{,}759.4 & 63.25\% & 11{,}641.5 & 63.04\% & 12{,}044.0 & 63.70\% \\
+     & 10 & \textbf{10{,}708.3} (9{,}348.1) & \textbf{55.04\%} & 11{,}451.6 & 57.65\% & 10{,}972.1 & 55.98\% & 12{,}538.8 & 61.40\% \\
+     & 20 & \textbf{12{,}794.1} (7{,}037.0) & \textbf{60.91\%} & 15{,}047.6 & 70.75\% & 13{,}437.2 & 64.05\% & 18{,}270.4 & 81.53\% \\
+     & 50 & \textbf{27{,}172.8} (3{,}973.4) & \textbf{126.42\%} & 33{,}646.5 & 155.47\% & 28{,}541.7 & 132.66\% & 42{,}530.7 & 186.32\% \\
+    \bottomrule
+  \end{tabular}
+  \par\vspace{2pt}
+  \begin{minipage}{\textwidth}\scriptsize
+  \textit{Notes.} Top-$k$ error uses exact unthrottled rankings. Bias and noise are RMS errors of the proxy and perturbation, respectively. Only $0.1\%$ of \texttt{WildChat} users span multiple countries in 30 days (Table~\ref{tab:datasets}), so we omit it from Top-$k$. Additive errors use unclipped totals. At $C{=}50$, clipping bias and trial variation explain deviations from the noise RMSE of $26{,}588$. The $200$ direct-noise trials per log form $100$ antithetic pairs (noise RMSE relative SE $\approx0.68\%$).
+  \end{minipage}
+\end{table*}
+}

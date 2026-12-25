@@ -1,0 +1,302 @@
+% Auto-generated from full_results.json & cert_bundle.json by build_paper_assets.py
+
+\newcommand{\TableOneNotation}{%
+\begin{table*}[t]
+  \centering
+  \caption{Core notation. We omit the service index $s$ on active counts and sums when clear.}
+  \label{tab:notation}
+  \footnotesize
+  \renewcommand{\arraystretch}{1.04}
+  \setlength{\tabcolsep}{2.2pt}
+  \begin{tabular}{@{}ll@{\hspace{8pt}}ll@{}}
+    \toprule
+    \rowcolor{tblhdr}
+    \textbf{Symbol} & \textbf{Meaning} & \textbf{Symbol} & \textbf{Meaning} \\
+    \midrule
+    $u\text{ (user)},\ s \in \{1,\ldots,m\},\ a \in \mathcal{A}$ & User, service, category &
+    $\mathcal{W}, W_{\max}$ & Nested rolling windows and max horizon \\
+    $D_t^{(W)}, V_t^{(W)}[a], R_t^{(w)}, C$ & Active users, Top-$k$ counts, sums, clip &
+    $I, h, \bar{\rho}(h), \beta_{\mathrm{tail}}$ & Edit span, length, privacy curve, tail slope \\
+    $\gamma_W=p_W/q,\ \sigma_W$ & Discount and normalized noise scale &
+    $\mathcal{G}_{\mathrm{RLL}}, \mathcal S, r_{u,s,t}$ & Product graph, state set, countdown after day $t$ \\
+    $L^*(h), K_{\mathrm{int}}$ & Worst-case cost, integer scale &
+    $\Delta_W, \ell(x,\mathbf b),\Phi_\infty$ & Indicator difference, step cost, potential \\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+}
+
+\newcommand{\TableTwoDatasets}{%
+\begin{table*}[tb]
+  \centering
+  \caption{Summary of the four 511-day public interaction logs (91-day internal warmup + 420-day evaluation; $m{=}5$ services, $|\mathcal{A}|{=}20$ categories).}
+  \label{tab:datasets}
+  \scriptsize
+  \renewcommand{\arraystretch}{1.10}
+  \setlength{\tabcolsep}{3.1pt}
+  \begin{tabular}{@{}llrrrrrr@{}}
+    \toprule
+    \rowcolor{tblhdr}
+    \textbf{Dataset} & \textbf{Category Axis ($|\mathcal{A}|{=}20$)} & \textbf{Eval Span (420d)} & \textbf{Eval Events} & \textbf{Eval Users} & \textbf{Events/User ($p_{50}/p_{90}/p_{99}/\max$)} & \textbf{30d Multi-Cat} & \textbf{Wknd/Wkdy} \\
+    \midrule
+    \texttt{WildChat-4.8M} & User \texttt{country} (Top-19 + Other) & 2023-11-20--2025-01-12 & 1{,}721{,}032 & 895{,}148 & 1/1/13/35{,}588 & 0.1\% & 0.8217 \\
+    \texttt{StackOverflow} & Post \texttt{Tags} (Top-19 + Other) & 2021-11-29--2023-01-22 & 3{,}422{,}740 & 1{,}007{,}232 & 1/5/30/6{,}547 & 13.3\% & 0.5709 \\
+    \texttt{Amazon-2023} & 20 Retail Product Categories & 2022-01-03--2023-02-26 & 6{,}765{,}700 & 1{,}426{,}241 & 2/8/41/2{,}166 & 14.3\% & 0.9641 \\
+    \texttt{MovieLens-32M} & Movie \texttt{genres} (20 categories) & 2022-01-03--2023-02-26 & 1{,}075{,}832 & 10{,}913 & 41/227/855/6{,}256 & 78.8\% & 1.2146 \\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+}
+
+\newcommand{\TableThreeDistinctMain}{%
+\begin{table*}[t]
+  \centering
+  \caption{Per-service distinct-user accuracy across all three horizons under \texttt{Standard} ($m{=}5$, $N_{\mathrm{trial}}{=}200$; bold marks lowest RMSE per column).}
+  \label{tab:distinct_main}
+  \footnotesize
+  \renewcommand{\arraystretch}{0.84}
+  \setlength{\tabcolsep}{3.3pt}
+  \begin{tabular}{@{}l cccc rr@{}}
+    \toprule
+    \rowcolor{tblhdr}
+      & \multicolumn{4}{c}{\textbf{$W{=}30$ RMSE (MRE)}} &
+      \multicolumn{2}{c}{\textbf{Four-Log Mean RMSE}} \\
+      \cmidrule(lr){2-5}\cmidrule(lr){6-7}
+    \rowcolor{tblhdr}
+      \multirow{-2}{*}{\textbf{Mechanism}} & \texttt{WildChat} & \texttt{StackOverflow} & \texttt{Amazon-2023} & \texttt{MovieLens-32M} & \textbf{$W{=}7$} & \textbf{$W{=}90$} \\
+    \midrule
+    \multicolumn{7}{@{}l}{\textit{\textbf{RLL-DP (Ours)}}} \\
+    \rowcolor{tblhl} RLL-DP Coupled Best-$d$ (Min-Sum-MSE) & \textbf{94.0} (0.96\%) & \textbf{94.3} (0.24\%) & \textbf{94.2} (0.14\%) & 94.2 (4.50\%) & \textbf{83.3} & 108.5 \\
+    RLL-DP Coupled Best-$d$ (W90-Matched) & 101.5 (1.04\%) & 101.8 (0.26\%) & 101.7 (0.15\%) & 101.7 (4.85\%) & 105.9 & 95.1 \\
+    \rowcolor{tblhl} RLL-DP Coupled Best-$d$ (Proportional) & 100.0 (1.02\%) & 100.3 (0.26\%) & 100.2 (0.15\%) & 100.2 (4.78\%) & 117.2 & \textbf{93.7} \\
+    RLL-DP Order-1 (Fixed 1/3, Min-Sum-MSE) & 97.7 (1.02\%) & 98.0 (0.25\%) & 97.7 (0.14\%) & 98.1 (4.66\%) & 88.8 & 112.2 \\
+    RLL-DP Order-1 + Temporal Smoothing (Zero Budget) & 100.0 (1.20\%) & 114.6 (0.29\%) & 115.8 (0.17\%) & 90.9 (4.18\%) & 90.1 & 125.6 \\
+    RLL-DP Order-1 (Fixed 1/3, W90-Matched) & 103.3 (1.06\%) & 103.4 (0.27\%) & 103.3 (0.15\%) & 103.9 (4.96\%) & 112.8 & 100.6 \\
+    \midrule
+    \multicolumn{7}{@{}l}{\textit{\textbf{Baselines (Independent Windows / Prior Work)}}} \\
+    Indep.\ Best-$d$ (RLL Sqrt-Filter) & 101.4 (1.03\%) & 101.7 (0.26\%) & 101.6 (0.15\%) & 101.6 (4.85\%) & 118.8 & 95.0 \\
+    Single-Window-Opt (Indep.\ $S_{\mathrm{sep}}$) & 106.2 (1.09\%) & 106.3 (0.27\%) & 106.0 (0.16\%) & 105.9 (5.05\%) & 120.5 & 100.6 \\
+    Single-Window-Equal ($\bar{\rho}_{\mathrm{fam}}/3$) & 103.4 (1.06\%) & 103.5 (0.26\%) & 103.7 (0.15\%) & 103.4 (4.92\%) & 140.8 & 131.7 \\
+    Daily-Snapshots ($\gamma{=}0$) & 203.5 (2.11\%) & 203.1 (0.52\%) & 203.3 (0.30\%) & 203.1 (9.70\%) & 141.5 & 268.2 \\
+    PeGaSus-SVT ($\theta{=}0.67$, Adaptive) & 191.8 (2.38\%) & 273.3 (0.72\%) & 266.1 (0.39\%) & 102.6 (4.05\%) & 130.9 & 260.6 \\
+    Tree-2l (GLS) & 372.5 (3.39\%) & 378.5 (0.90\%) & 378.0 (0.52\%) & 371.0 (16.44\%) & 437.2 & 319.2 \\
+    Jain-Flippancy (Turnstile RLL) & 480.4 (4.83\%) & 478.2 (1.18\%) & 478.3 (0.69\%) & 477.8 (22.13\%) & 577.9 & 400.7 \\
+    BLT Prefix-Sum (Unadapted Ref.) & 1{,}159.8 (11.91\%) & 1{,}161.2 (2.97\%) & 1{,}163.5 (1.72\%) & 1{,}158.8 (55.38\%) & 829.8 & 1{,}600.2 \\
+    W-BD-30 (Optimistic Non-Compliant Ref.) & 207.7 (1.92\%) & 265.1 (0.56\%) & 242.0 (0.30\%) & 162.0 (6.04\%) & 194.0 & 221.8 \\
+    W-BA-30 (Optimistic Non-Compliant Ref.) & 535.9 (2.07\%) & 296.5 (0.62\%) & 264.0 (0.33\%) & 140.1 (5.84\%) & 284.9 & 250.1 \\
+    Periodic-Snap (7/7/30) & 11{,}098.9 (4.42\%) & 553.1 (1.38\%) & 805.8 (0.67\%) & \textbf{78.2} (3.73\%) & 2{,}203.7 & 8{,}670.3 \\
+    \bottomrule
+  \end{tabular}
+  \par\vspace{2pt}
+  \begin{minipage}{\textwidth}\scriptsize
+  \textit{Notes.} Results precede PAVA except for Temporal Smoothing. For \texttt{Coupled Best-$d$}, denominators $(2,128,1024)$ yield $19{,}161$ states. At $W{=}90$, paired CRN means are $100.6$ for both order-1 \texttt{W90-Matched} and \texttt{Single-Window-Opt}. \texttt{BLT Prefix-Sum} uses the unadapted filter of Section~\ref{sec:eval} calibrated for $(h{+}W{-}1)$ days. \texttt{W-BD-30} and \texttt{W-BA-30} use continuous Gaussian noise and omit this persistence, so they are optimistic, non-compliant references.
+  \end{minipage}
+\end{table*}
+}
+
+\newcommand{\TableFourEnhancements}{%
+\begin{table*}[t]
+  \centering
+  \setlength{\abovecaptionskip}{2pt}\setlength{\belowcaptionskip}{2pt}
+  \caption{Per-service RMSE. Percent changes use MSE ($m{=}5$). \texttt{Sgl-Opt} = \texttt{Single-Window-Opt}. \texttt{Sp3T} = \texttt{Single+Sparse3Tap}. ``canon.'' means analytical MSE.}
+  \label{tab:enhancements}
+  \scriptsize
+  \renewcommand{\arraystretch}{0.78}
+  \setlength{\tabcolsep}{2.9pt}
+  \par\smallskip\noindent{\footnotesize\textbf{(a) Multi-window, higher-order and sparse filters. Errors are RMSE. Percentages in parentheses show MSE changes.}}\\
+  {\scriptsize Orders $(1,2,2)$ and $(1,2,4)$ use $8{,}831$ and $10{,}933$ states. Across the four datasets, mean order-1 \texttt{W90-Matched} minus \texttt{Sgl-Opt} RMSE at $W{=}90$ spans $-0.034$ to $-0.004$ ($200$ paired CRN trials per dataset; max absolute mean difference $0.034$; analytical RMSEs $100.72$ vs.\ $100.75$).}\\[2pt]
+  \begin{tabular}{@{}l rrrr r@{}}
+    \toprule
+    \rowcolor{tblhdr}
+    \textbf{Distinct policy (Uniform $\bar{\rho}/3$, $m{=}5$ unless noted)} & \textbf{$W{=}7$ RMSE} & \textbf{$W{=}30$ RMSE} & \textbf{$W{=}90$ RMSE} & \textbf{Joint RMSE} & \textbf{Viol.\ (time)} \\
+    \midrule
+    Single-Window-Opt (Indep.\ RLL Baseline) & 120.50 & 106.04 & 100.75 & 189.51 & 0 \\
+    Single+Sparse3Tap (Indep.\ $W{=}7$ $(0,1,7)$, $(f_1,f_7){=}(-9,1)/20$) & 113.87 & 106.04 & 100.75 & 185.37 & 0 \\
+    \addlinespace[3pt]
+    Fixed 1/3 (Order-1 Min-Sum-MSE, $\gamma{=}(11,15,17)/20$) & 88.85 & 97.93 & 112.13 & 173.37 (-12.5\% vs.\ Sp3T) & 0 \\
+    Fixed 1/3 (Sparse (0,1,7), 20,041 reach.\ st., 6.04M pre-pruned) & 85.29 & 98.73 & 113.24 & 172.76 (-13.1\% vs.\ Sp3T) & 0 (7.64s, 16 threads) \\
+    Fixed 1/3 (Order-1 W90-Matched vs.\ Sgl-Opt) & 112.70 (-12.5\% MSE) & 103.39 (-4.9\% MSE) & 100.72 & 183.12 & 0 \\
+    \addlinespace[3pt]
+    Indep.\ Best-$d$ ($d{=}(1,4,6)$) & 118.82 & 101.60 & 94.91 & 182.89 & 0 (0.63s) \\
+    \rowcolor{tblhl} Coupled Best-$d$ (Min-Sum-MSE, 19,161 reach.\ st.) & \textbf{83.32} & \textbf{94.22} & 108.41 & \textbf{166.05} (-17.6\% vs.\ Indep.\ Best-$d$) & 0 (0.21s) \\
+    Coupled Best-$d$ (W90-Matched vs.\ Indep.\ Best-$d$) & 105.86 (-20.6\% MSE) & 101.70 (+0.2\% MSE) & 95.01 & 174.86 & 0 (0.34s) \\
+    \rowcolor{tblhl} Coupled Best-$d$ (Proportional) & 117.19 (-2.7\% MSE) & 100.21 (-2.7\% MSE) & \textbf{93.61} (-2.7\% MSE) & 180.38 & 0 (0.20s) \\
+    \bottomrule
+  \end{tabular}
+  \par\vspace{2pt}\noindent{\footnotesize\textbf{(b) WildChat PAVA. Any counts window inversions or negative values ($52\%$--$87\%$ raw). Overlap counts once.}}\\
+  {\scriptsize At $N{=}100$, we observed clipping to zero at $1.4$ active users per service ($100\%$ MRE); sub-tables use independent CRN seed batches (Raw $W{=}30$ RMSE $98.1$ vs.\ $97.7$ in Table~\ref{tab:distinct_main}, analytical $97.9$).}\\[2pt]
+  \begin{tabular}{@{}ll rrr cc@{}}
+    \toprule
+    \rowcolor{tblhdr}
+    \textbf{WildChat Scope} & \textbf{Post-Proc.\ Variant} & \textbf{Any (Order / Neg.)} & \textbf{Joint RMSE (RMS Bias)} & \textbf{$W{=}30$ RMSE (RMS Bias)} & \textbf{$W{=}30$ MRE} & \textbf{Signal Status} \\
+    \midrule
+    \multirow{4}{*}{\texttt{Full} ($895{,}148$)} & Raw Unconstrained & 52.3\% (41.8 / 44.2) & 173.5 (0.0) & 98.1 (0.0) & 1.0\% & \multirow{4}{*}{Multi-svc early launch} \\
+     & Clip-Only ($\max(0, x)$) & 33.5\% (33.5 / 0.0) & 151.5 (47.8) & 85.4 (27.3) & 1.0\% &  \\
+     & PAVA only & 34.7\% (0.0 / 34.7) & 156.4 (39.2) & 83.9 (9.3) & 1.0\% &  \\
+     & \cellcolor{tblhl} \textbf{Non-negative PAVA} & \cellcolor{tblhl} \textbf{0.0\% (0.0 / 0.0)} & \cellcolor{tblhl} 143.8 (46.5) & \cellcolor{tblhl} 78.4 (22.3) & \cellcolor{tblhl} 1.0\% &  \\
+    \midrule
+    \multirow{4}{*}{\texttt{N=10,000}} & Raw Unconstrained & 86.7\% (67.2 / 70.9) & 173.4 (0.0) & 97.5 (0.0) & 90.5\% & \multirow{4}{*}{Marginal ($142.3$ act/svc)} \\
+     & Clip-Only ($\max(0, x)$) & 55.9\% (55.9 / 0.0) & 136.3 (54.1) & 75.5 (30.3) & 90.5\% &  \\
+     & PAVA only & 55.1\% (0.0 / 55.1) & 143.4 (43.9) & 72.5 (9.1) & 70.6\% &  \\
+     & \cellcolor{tblhl} \textbf{Non-negative PAVA} & \cellcolor{tblhl} \textbf{0.0\% (0.0 / 0.0)} & \cellcolor{tblhl} 119.5 (51.2) & \cellcolor{tblhl} 61.7 (24.0) & \cellcolor{tblhl} 70.6\% &  \\
+    \bottomrule
+  \end{tabular}
+  \par\vspace{3pt}\noindent{\footnotesize\textbf{(c) Matched Policies on Four Logs \& Cross-Family Coupling}}\\
+  {\scriptsize Sub-blocks use independent CRN seed batches (\texttt{Uniform} Raw Joint RMSE $173.61$ vs.\ $173.44$, analytical $173.37$). $^{\dagger}$~Both $142.97$ entries are rounded (order-1 shared vs.\ Best-$d$ independent).}\\[2pt]
+  \setlength{\tabcolsep}{2.9pt}
+  \begin{tabular}{@{}l ccccc@{}}
+    \toprule
+    \rowcolor{tblhdr}
+    \textbf{Policy and post-processing} & \textbf{Daily Joint (RMS Bias)} & \textbf{Sgl-Opt Joint (RMS Bias)} & \textbf{Sp3T (RMS Bias)} & \textbf{Coupled Joint (RMS Bias)} & \textbf{MSE vs.\ Sgl-Opt / Sp3T} \\
+    \midrule
+    Fixed 1/3 + Raw & 364.82 (0.0) & 189.38 (0.0) & 185.47 (0.0) & \textbf{173.61} (0.0) & \textbf{-16.0\%} / \textbf{-12.4\%} (canon.\ -12.5\%) \\
+    Fixed 1/3 + Non-negative PAVA & 350.84 (27.0) & 179.67 (11.1) & 176.25 (11.0) & \textbf{166.19} (11.6) & \textbf{-14.4\%} / \textbf{-11.1\%} \\
+    Curve-Aware 50/50 + Raw & 313.78 (0.0) & 183.96 (0.0) & 178.17 (0.0) & \textbf{149.34} (0.0) & \textbf{-34.1\%} / \textbf{-29.7\%} (canon.\ -29.8\%) \\
+    \rowcolor{tblhl} \textbf{Curve-Aware 50/50 + Non-negative PAVA} & 300.40 (21.8) & 174.20 (10.3) & 168.94 (10.2) & \textbf{142.42} (9.4) & \textbf{-33.2\%} / \textbf{-28.9\%} \\
+    \addlinespace[4pt]\midrule
+    \rowcolor{tblhdr}
+    \textbf{Shared-History Order-1 (Fixed-Add., Four-Log Emp.)} & \textbf{Fixed 1/3} & \textbf{Shared-Budget / Indep.} & \textbf{---} & \textbf{Coupled Joint (RMS Bias)} & \textbf{vs.\ Indep.\ / vs.\ Fixed 1/3} \\
+    \midrule
+    Uniform Shared-History (Fixed-Add.) + Raw & 173.44 (0.0) & 138.77 (0.0) & --- & \textbf{127.05} (0.0) & \textbf{-16.2\%} / \textbf{-46.3\%} \\
+    \rowcolor{tblhl} \textbf{Uniform Shared-History (Fixed-Add.) + PAVA} & 166.04 (11.6) & 131.91 (8.2) & --- & \textbf{121.23} (8.0) & \textbf{-15.5\%} / \textbf{-46.7\%} \\
+    \addlinespace[3pt]
+    Curve-Aware Shared-History (Fixed-Add.) + Raw & --- & 148.93 (0.0) & --- & \textbf{142.97}$^{\dagger}$ (0.0) & \textbf{-7.8\%} / --- \\
+    \rowcolor{tblhl} \textbf{Curve-Aware Shared-History (Fixed-Add.) + PAVA} & --- & 141.82 (9.1) & --- & \textbf{136.90} (9.6) & \textbf{-6.8\%} / --- \\
+    \addlinespace[4pt]\midrule
+    \rowcolor{tblhdr}
+    \textbf{Shared-History Best-$d$ (Fixed-Add., Four-Log Emp.)} & \textbf{Fixed 1/3 (Best-$d$)} & \textbf{Shared-Budget / Indep.} & \textbf{---} & \textbf{Coupled Joint (RMS Bias)} & \textbf{vs.\ Indep.\ / vs.\ Fixed 1/3} \\
+    \midrule
+    Uniform Shared-History Best-$d$ + Raw & 166.10 (0.0) & 135.13 (0.0) & --- & \textbf{127.59} (0.0) & \textbf{-10.8\%} / \textbf{-41.0\%} \\
+    \rowcolor{tblhl} \textbf{Uniform Shared-History Best-$d$ + PAVA} & 159.05 (11.2) & 128.28 (7.9) & --- & \textbf{121.50} (7.8) & \textbf{-10.3\%} / \textbf{-41.6\%} \\
+    \addlinespace[3pt]
+    Curve-Aware Shared-History Best-$d$ + Raw & --- & 142.97$^{\dagger}$ (0.0) & --- & \textbf{137.79} (0.0) & \textbf{-7.1\%} / --- \\
+    \rowcolor{tblhl} \textbf{Curve-Aware Shared-History Best-$d$ + PAVA} & --- & 136.15 (8.8) & --- & \textbf{131.66} (9.0) & \textbf{-6.5\%} / --- \\
+    \bottomrule
+  \end{tabular}
+  \par\vspace{2pt}
+  \begin{minipage}{\textwidth}\scriptsize
+  \textit{Notes.} (a) shows analytical errors. RMS Bias combines cell biases by root mean square and window values by root sum of squares. In (c), we average over four logs. Compare rows in Coupled Joint for filter gains and columns within a row for history sharing against \texttt{Shared-Budget} (Uniform) or \texttt{Indep.} (Curve-Aware).
+  \end{minipage}
+\end{table*}
+}
+
+\newcommand{\TableCrossFamily}{%
+\begin{table*}[t]
+  \centering
+  \caption{Under \texttt{Uniform}, \texttt{Shared-History (Fixed-Add.)} cuts Distinct MSE by $46.3\%$ vs.\ \texttt{Fixed 1/3} ($m{=}5$, $H_0{=}365$, pre-PAVA).}
+  \label{tab:cross_family}
+  \footnotesize
+  \renewcommand{\arraystretch}{0.98}
+  \setlength{\tabcolsep}{4.8pt}
+  \begin{tabular}{@{}ll rrl@{}}
+    \toprule
+    \rowcolor{tblhdr}
+    \textbf{Policy} & \textbf{Operating Point} & \textbf{Distinct Joint RMSE} & \textbf{Additive $w{=}30$ RMSE ($C{=}50$)} & \textbf{MSE Change (Dist.\ / Add., Ref.)} \\
+    \midrule
+    \multirow{5}{*}{Uniform} & Fixed 1/3 (Win.-Coupled) & 173.37 & 26{,}588 & baseline (\texttt{Fixed 1/3}) \\
+     & Shared-Budget & 138.74 & 26{,}588 & -36.0\% / 0.0\% (vs.\ \texttt{Fixed 1/3}) \\
+     & \cellcolor{tblhl} Shared-History (Fixed-Add.) & \cellcolor{tblhl} 127.04 & \cellcolor{tblhl} 26{,}588 & \cellcolor{tblhl} -16.2\% / 0.0\% (vs.\ \texttt{Shared-Budget}) \\
+     & Shared-History (Fixed-Dist.) & 173.37 & 22{,}064 & 0.0\% / -31.1\% (vs.\ \texttt{Fixed 1/3}) \\
+     & \cellcolor{tblhl} \textbf{Dual-Win Pareto} & \cellcolor{tblhl} 131.94 & \cellcolor{tblhl} 24{,}692 & \cellcolor{tblhl} -42.1\% / -13.8\% (vs.\ \texttt{Fixed 1/3}) \\
+    \midrule
+    \multirow{3}{*}{Curve-Aware 50/50} & Curve-Aware Indep.\ (Order-1) & 148.91 & 26{,}588 & baseline (\texttt{Curve-Aware Indep.}) \\
+     & \cellcolor{tblhl} Shared-History (Fixed-Add.) & \cellcolor{tblhl} 142.93 & \cellcolor{tblhl} 26{,}588 & \cellcolor{tblhl} -7.9\% / 0.0\% (vs.\ \texttt{Curve-Aware Indep.}) \\
+     & \cellcolor{tblhl} \textbf{Dual-Win Pareto} & \cellcolor{tblhl} 145.05 & \cellcolor{tblhl} 24{,}959 & \cellcolor{tblhl} -5.1\% / -11.9\% (vs.\ \texttt{Curve-Aware Indep.}) \\
+    \bottomrule
+  \end{tabular}
+  \par\vspace{2pt}
+  \begin{minipage}{\textwidth}\scriptsize
+  \textit{Notes.} Under \texttt{Uniform}, Top-$k$ retains $\bar\rho/3$. Distinct and Additive share $2\bar\rho/3$. \texttt{Shared-Budget} and \texttt{Curve-Aware Indep.} bound the sum of separate family maxima for each $h$. The rational grid search certifies all rows ($8{,}281$ states, $C\in\{5,10,50\}$, zero violations). The full version gives parameters and integer slacks scaled by $10^{14}$.
+  \end{minipage}
+\end{table*}
+}
+
+\newcommand{\TableFiveTopkAndAdditive}{%
+\begin{table*}[t]
+  \centering
+  \caption{Global Top-$k$ on three logs (top, $W{=}30$, $k{=}3$) and additive sums per service on all four (bottom, $w{=}30$, $m{=}5$).}
+  \label{tab:topk_additive}
+  \scriptsize
+  \renewcommand{\arraystretch}{0.78}
+  \setlength{\tabcolsep}{3.8pt}
+  \begin{tabular}{@{}ll rrrrrr@{}}
+    \toprule
+    \rowcolor{tblhdr}
+    \textbf{Log (30d Multi-Cat \%)} & \textbf{Top-$k$ Mechanism} & \textbf{Prec.@3} & \textbf{NDCG@3} & \textbf{Count RMSE} & \textbf{RMS Bias} & \textbf{Noise RMSE} & \textbf{MRE} \\
+    \midrule
+    \multirow{3}{*}{\texttt{StackOverflow} (13.3\%)} & Compact Decayed $O(|\mathcal{A}|)$ ($B_{\mathrm{cat}}{=}2$) & 100.0\% & 1.0000 & 195.9 & 50.8 & 189.2 & 3.46\% \\
+     & \cellcolor{tblhl} \textbf{Compact Decayed $O(|\mathcal{A}|)$ ($B_{\mathrm{cat}}{=}4$)} & \cellcolor{tblhl} 100.0\% & \cellcolor{tblhl} 1.0000 & \cellcolor{tblhl} 208.1 & \cellcolor{tblhl} 36.9 & \cellcolor{tblhl} 204.8 & \cellcolor{tblhl} 3.74\% \\
+     & Exact-Window + Throttle $O(W|\mathcal{A}|)$ ($B_{\mathrm{cat}}{=}4$) & 100.0\% & 1.0000 & 205.4 & 9.7 & 205.2 & 3.73\% \\
+    \midrule
+    \multirow{3}{*}{\texttt{Amazon-2023} (14.3\%)} & Compact Decayed $O(|\mathcal{A}|)$ ($B_{\mathrm{cat}}{=}2$) & 99.8\% & 1.0000 & 274.6 & 199.0 & 189.3 & 1.78\% \\
+     & \cellcolor{tblhl} \textbf{Compact Decayed $O(|\mathcal{A}|)$ ($B_{\mathrm{cat}}{=}4$)} & \cellcolor{tblhl} 99.8\% & \cellcolor{tblhl} 1.0000 & \cellcolor{tblhl} 213.3 & \cellcolor{tblhl} 57.9 & \cellcolor{tblhl} 205.3 & \cellcolor{tblhl} 1.55\% \\
+     & Exact-Window + Throttle $O(W|\mathcal{A}|)$ ($B_{\mathrm{cat}}{=}4$) & 99.8\% & 1.0000 & 206.0 & 16.9 & 205.3 & 1.49\% \\
+    \midrule
+    \multirow{3}{*}{\texttt{MovieLens-32M} (78.8\%)} & Compact Decayed $O(|\mathcal{A}|)$ ($B_{\mathrm{cat}}{=}2$) & 93.7\% & 0.9797 & 207.2 & 84.4 & 189.2 & 173.26\% \\
+     & \cellcolor{tblhl} \textbf{Compact Decayed $O(|\mathcal{A}|)$ ($B_{\mathrm{cat}}{=}4$)} & \cellcolor{tblhl} 94.7\% & \cellcolor{tblhl} 0.9785 & \cellcolor{tblhl} 212.9 & \cellcolor{tblhl} 56.3 & \cellcolor{tblhl} 205.3 & \cellcolor{tblhl} 186.22\% \\
+     & Exact-Window + Throttle $O(W|\mathcal{A}|)$ ($B_{\mathrm{cat}}{=}4$) & 98.4\% & 0.9881 & 205.0 & 8.0 & 204.8 & 183.27\% \\
+    \bottomrule
+  \end{tabular}
+  \vspace{1pt}
+  \setlength{\tabcolsep}{4.2pt}
+  \begin{tabular}{@{}lc cc rrr@{}}
+    \toprule
+    \rowcolor{tblhdr}
+      & & \multicolumn{2}{c}{\textbf{Direct Daily Noise (Lemma~\ref{lem:add_young})}} & \textbf{Tree-2l (GLS)} & \textbf{Banded-MF ($b{=}8$)} & \textbf{W-BD-30} \\
+    \cmidrule(lr){3-4}
+    \rowcolor{tblhdr}
+    \multirow{-2}{*}{\textbf{Trace}} & \multirow{-2}{*}{\textbf{Clip $C$}} & \textbf{RMSE (RMS Bias)} & \textbf{MRE} & \textbf{RMSE} & \textbf{RMSE} & \textbf{RMSE} \\
+    \midrule
+    \multirow{4}{*}{\texttt{WildChat-4.8M}} & 5 & \textbf{10{,}542.8} (10{,}207.5) & \textbf{123.05\%} & 10{,}740.6 & 10{,}605.0 & 11{,}252.0 \\
+     & 10 & \textbf{10{,}358.4} (8{,}875.0) & \textbf{236.37\%} & 11{,}098.0 & 10{,}569.9 & 12{,}421.1 \\
+     & 20 & \textbf{13{,}266.7} (7{,}978.7) & \textbf{474.29\%} & 15{,}468.8 & 13{,}832.8 & 18{,}975.4 \\
+     & 50 & \textbf{27{,}747.5} (7{,}095.5) & \textbf{1194.29\%} & 33{,}917.5 & 29{,}466.7 & 43{,}253.2 \\
+    \midrule
+    \multirow{4}{*}{\texttt{StackOverflow}} & 5 & \textbf{2{,}803.1} (867.8) & \textbf{4.00\%} & 3{,}436.3 & 2{,}981.8 & 4{,}518.5 \\
+     & 10 & \textbf{5{,}289.1} (212.7) & \textbf{7.50\%} & 6{,}631.6 & 5{,}670.8 & 8{,}650.6 \\
+     & 20 & \textbf{10{,}772.7} (29.8) & \textbf{15.21\%} & 13{,}342.1 & 11{,}480.7 & 17{,}034.1 \\
+     & 50 & \textbf{26{,}965.7} (0.0) & \textbf{38.44\%} & 33{,}288.0 & 28{,}398.6 & 42{,}265.0 \\
+    \midrule
+    \multirow{4}{*}{\texttt{Amazon-2023}} & 5 & \textbf{6{,}507.9} (5{,}936.3) & \textbf{4.77\%} & 6{,}803.3 & 6{,}580.1 & 7{,}277.2 \\
+     & 10 & \textbf{5{,}503.6} (1{,}738.8) & \textbf{4.34\%} & 6{,}875.6 & 5{,}981.9 & 8{,}661.8 \\
+     & 20 & \textbf{10{,}783.0} (416.8) & \textbf{8.56\%} & 13{,}378.1 & 11{,}339.0 & 16{,}790.7 \\
+     & 50 & \textbf{26{,}636.9} (52.7) & \textbf{21.47\%} & 33{,}387.6 & 28{,}507.3 & 42{,}386.8 \\
+    \midrule
+    \multirow{4}{*}{\texttt{MovieLens-32M}} & 5 & \textbf{11{,}585.0} (11{,}280.6) & \textbf{62.90\%} & 11{,}759.4 & 11{,}641.5 & 12{,}044.0 \\
+     & 10 & \textbf{10{,}708.3} (9{,}348.1) & \textbf{55.04\%} & 11{,}451.6 & 10{,}972.1 & 12{,}538.8 \\
+     & 20 & \textbf{12{,}794.1} (7{,}037.0) & \textbf{60.91\%} & 15{,}047.6 & 13{,}437.2 & 18{,}270.4 \\
+     & 50 & \textbf{27{,}172.8} (3{,}973.4) & \textbf{126.42\%} & 33{,}646.5 & 28{,}541.7 & 42{,}530.7 \\
+    \bottomrule
+  \end{tabular}
+  \par\vspace{2pt}
+  \begin{minipage}{\textwidth}\scriptsize
+  \textit{Notes.} Top rows compare rankings with exact unthrottled rankings. RMS Bias measures proxy error and Noise RMSE measures perturbation. Shading marks the default compact tracker. We omit \texttt{WildChat} because only $0.1\%$ of users span multiple countries in 30 days (Table~\ref{tab:datasets}). Bottom rows compare sums with unclipped totals. At $C{=}50$, clipping bias and trial variation both affect deviations from Table~\ref{tab:cross_family}'s noise RMSE of $26{,}588$. Each log uses $200$ direct-noise trials in $100$ antithetic pairs (noise RMSE relative SE $\approx0.68\%$). The full version includes $B_{\mathrm{cat}}{=}8$, Swap-Daily, JSD and baseline MREs.
+  \end{minipage}
+\end{table*}
+}
+
+\newcommand{\TableSixAuditAndAblation}{%
+\begin{table*}[t]
+  \centering
+  \setlength{\abovecaptionskip}{2pt}\setlength{\belowcaptionskip}{2pt}
+  \caption{Left: Empirical trajectory checks ($12{,}000$ runs, $0$ violations) and a Discrete Gaussian audit over $200{,}000$ trials ($\delta{=}10^{-6}$). Right: Three-window distinct-user ablation (uniform $\bar{\rho}/3$, $m{=}5$; 4b and 5 extend Stage~4a in parallel).}
+  \label{tab:audit_ablation}
+  \scriptsize
+  \renewcommand{\arraystretch}{0.90}
+  \setlength{\tabcolsep}{2.4pt}
+  \begin{tabular}{@{}c rr c r@{\quad\vline\quad}l rrrr@{}}
+    \toprule
+    \rowcolor{tblhdr}
+    \textbf{Span} & \textbf{DP $L^*(h)$} & \textbf{12k Rand/Evo Max} & \textbf{200k $\hat{\rho}$ [$\pm$95\% CI]} & \textbf{$\varepsilon_{\mathrm{DP}} \to \hat{\varepsilon}$} &
+    \textbf{Ablation Stage / Branch} & \textbf{W=7 / 30 / 90} & \textbf{Joint} & \textbf{vs.\ Daily} & \textbf{vs.\ Sgl-Opt} \\
+    \midrule
+    $h=1$ & 0.005823 & 0.005823 (100.0\%) & $0.00580\!\pm\!0.00004$ & 0.573 $\to$ 0.572 & 1. Daily-Snapshots ($\gamma{=}0$) & 141.5 / 203.4 / 267.9 & 364.88 & +0.0\% & +270.7\% \\
+    $h=2$ & 0.005968 & 0.005968 (100.0\%) & $0.00594\!\pm\!0.00004$ & 0.580 $\to$ 0.579 & 2. Old-Upper-Bound (Ref.\ only) & 135.3 / 125.2 / 123.9 & 222.12 & -62.9\% & +37.4\% \\
+    $h=7$ & 0.006966 & 0.006966 (100.0\%) & $0.00696\!\pm\!0.00004$ & 0.627 $\to$ 0.627 & 3. Single-Window-Equal ($\bar{\rho}_{\mathrm{fam}}/3$) & 140.8 / 103.7 / 131.5 & 218.74 & -64.1\% & +33.2\% \\
+    $h=30$ & 0.012829 & 0.012683 (98.9\%) & $0.01288\!\pm\!0.00008$ & 0.855 $\to$ 0.856 & 4a. Single-Window-Opt (Joint split) & 120.5 / 106.0 / 100.7 & 189.51 & -73.0\% & +0.0\% \\
+    $h=90$ & 0.026598 & 0.025823 (97.1\%) & $0.02655\!\pm\!0.00017$ & 1.239 $\to$ 1.238 & 4b. Branch: + $W{=}7$ Sparse $(0,1,7)$ & 113.9 / 106.0 / 100.7 & 185.37 & -74.2\% & -4.3\% \\
+    $h=365$ & 0.091520 & 0.091520 (100.0\%) & $0.09192\!\pm\!0.00057$ & 2.340 $\to$ 2.346 & \cellcolor{tblhl} 5. Branch: RLL-DP Coupled (Ours) & \cellcolor{tblhl} 88.9 / 97.9 / 112.1 & \cellcolor{tblhl} \textbf{173.37} & \cellcolor{tblhl} -77.4\% & \cellcolor{tblhl} -16.3\% \\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+}

@@ -1,0 +1,49 @@
+# Compiled binaries and build artifacts
+*.exe
+*.o
+*.obj
+*.dll
+*.so
+*.dylib
+/rll_streaming_engine
+/coupled_sparse_solver
+
+# Python caches
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Raw datasets, caches, and runtime checkpoints
+data/
+cache/
+*.bin
+*.npz
+*.parquet
+*.zip
+*.csv
+*.ckpt
+*.ckpt.tmp
+
+# LaTeX build intermediates and generated previews
+paper_assets/*.aux
+paper_assets/*.bbl
+paper_assets/*.blg
+paper_assets/*.log
+paper_assets/*.out
+paper_assets/*.fls
+paper_assets/*.fdb_latexmk
+paper_assets/*.synctex.gz
+paper_assets/rll_dp_full_version.pdf
+paper_assets/_previews/
+
+# Excluded manuscripts (local only; not uploaded to public artifact repo)
+rll_dp_full_version.pdf
+paper_assets/rll_dp_full_version.*
+*_zh.tex
+*_zh.pdf
+
+# OS / editor metadata
+.DS_Store
+Thumbs.db
+*.swp
