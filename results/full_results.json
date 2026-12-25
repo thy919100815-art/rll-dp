@@ -23283,8 +23283,9 @@
         "max_diff_D": 0,
         "max_diff_Z": 0,
         "max_diff_V": 0,
-        "peak_rss_mib": 639.0976562,
-        "cpp_total_s": 7.9145382
+        "max_diff_A": 0,
+        "peak_rss_mib": 646.0820312,
+        "cpp_total_s": 8.1074283
       }
     },
     "crash_recovery": {
@@ -23640,20 +23641,21 @@
         "n_threads": 1,
         "n_dist_pairs": 5370571,
         "n_tk_records": 5623839,
+        "n_add_records": 5623839,
         "total_raw_events": 7884961,
         "eval_420d_raw_events": 6765700,
-        "eval_420d_s": 22.0984341,
-        "eval_420d_throughput_mev_s": 0.3061619647,
+        "eval_420d_s": 21.6478425,
+        "eval_420d_throughput_mev_s": 0.3125346094,
         "state_payload_mib": 517.6772223,
-        "peak_rss_mib": 638.5507812,
-        "total_s": 25.6375228,
-        "throughput_raw_mev_s": 0.3075554944,
+        "peak_rss_mib": 645.359375,
+        "total_s": 25.0017561,
+        "throughput_raw_mev_s": 0.3153762867,
         "latency_ms": {
-          "mean": 50.1712775,
-          "p50": 51.3148,
-          "p95": 58.6264,
-          "p99": 61.83881,
-          "max": 67.5707
+          "mean": 48.92711566,
+          "p50": 50.8388,
+          "p95": 55.3178,
+          "p99": 56.85683,
+          "max": 70.549
         }
       },
       {
@@ -23663,20 +23665,21 @@
         "n_threads": 16,
         "n_dist_pairs": 5370571,
         "n_tk_records": 5623839,
+        "n_add_records": 5623839,
         "total_raw_events": 7884961,
         "eval_420d_raw_events": 6765700,
-        "eval_420d_s": 6.8676208,
-        "eval_420d_throughput_mev_s": 0.9851592272,
+        "eval_420d_s": 6.9450421,
+        "eval_420d_throughput_mev_s": 0.97417696,
         "state_payload_mib": 517.6772223,
-        "peak_rss_mib": 639.0976562,
-        "total_s": 7.9145382,
-        "throughput_raw_mev_s": 0.9962629279,
+        "peak_rss_mib": 645.8203125,
+        "total_s": 8.0558423,
+        "throughput_raw_mev_s": 0.978787904,
         "latency_ms": {
-          "mean": 15.48833307,
-          "p50": 15.926,
-          "p95": 17.87555,
-          "p99": 18.97358,
-          "max": 19.7773
+          "mean": 15.76485773,
+          "p50": 16.2928,
+          "p95": 17.96335,
+          "p99": 18.90112,
+          "max": 19.8549
         }
       }
     ],

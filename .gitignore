@@ -38,7 +38,6 @@ paper_assets/rll_dp_full_version.pdf
 paper_assets/_previews/
 
 # Excluded manuscripts (local only; not uploaded to public artifact repo)
-rll_dp_full_version.pdf
 paper_assets/rll_dp_full_version.*
 *_zh.tex
 *_zh.pdf

@@ -4523,10 +4523,18 @@ def _export_bundle_to_cpp_bin(bundle: RealDatasetBundle, out_bin: Path, include_
     k_off = np.searchsorted(kd_s, np.arange(T_total + 1, dtype=np.int32)).astype(np.int64)
 
     if include_add:
-        a_off = bundle.day_offsets.astype(np.int64)
-        au = bundle.ev_u.astype(np.uint32)
-        asvc = (bundle.ev_u % bundle.n_services).astype(np.uint8)
-        av = bundle.ev_cnt.astype(np.int32)
+        if bundle.slug == "amazon_2023":
+            # Exact category -> 5-department mapping matching L1304-1310 accuracy evaluation
+            AMAZON_CAT_TO_SVC = np.array([4, 0, 0, 1, 3, 0, 4, 1, 0, 3, 1, 1, 2, 3, 3, 4, 4, 2, 4, 0], dtype=np.int8)
+            a_off = k_off
+            au = ku_s
+            asvc = AMAZON_CAT_TO_SVC[kc_s].astype(np.uint8)
+            av = kv_s
+        else:
+            a_off = bundle.day_offsets.astype(np.int64)
+            au = bundle.ev_u.astype(np.uint32)
+            asvc = (bundle.ev_u % bundle.n_services).astype(np.uint8)
+            av = bundle.ev_cnt.astype(np.int32)
     else:
         a_off = np.zeros(T_total + 1, dtype=np.int64)
         au = np.zeros(0, dtype=np.uint32)
@@ -4541,15 +4549,19 @@ def _export_bundle_to_cpp_bin(bundle: RealDatasetBundle, out_bin: Path, include_
         f.write(a_off.tobytes()); f.write(au.tobytes()); f.write(asvc.tobytes()); f.write(av.tobytes())
 
 
-def _load_cpp_out_bin(path: Path, T_total: int, m_svc: int, n_cats: int) -> Tuple[np.ndarray, np.ndarray, np.ndarray]:
+def _load_cpp_out_bin(path: Path, T_total: int, m_svc: int, n_cats: int, include_add: bool = False):
     raw = path.read_bytes()
     sz_D = T_total * 3 * m_svc * 8
     sz_Z = T_total * 3 * m_svc * 8
     sz_V = T_total * 3 * n_cats * 4
-    assert len(raw) == sz_D + sz_Z + sz_V, f"Unexpected binary output length: {len(raw)}"
+    sz_A = (T_total * m_svc * 8) if include_add else 0
+    assert len(raw) == sz_D + sz_Z + sz_V + sz_A, f"Unexpected binary output length: {len(raw)}"
     D = np.frombuffer(raw[:sz_D], dtype=np.int64).reshape(T_total, 3, m_svc)
     Z = np.frombuffer(raw[sz_D : sz_D + sz_Z], dtype=np.int64).reshape(T_total, 3, m_svc)
-    V = np.frombuffer(raw[sz_D + sz_Z :], dtype=np.int32).reshape(T_total, 3, n_cats)
+    V = np.frombuffer(raw[sz_D + sz_Z : sz_D + sz_Z + sz_V], dtype=np.int32).reshape(T_total, 3, n_cats)
+    if include_add:
+        A = np.frombuffer(raw[sz_D + sz_Z + sz_V :], dtype=np.int64).reshape(T_total, m_svc)
+        return D, Z, V, A
     return D, Z, V
 
 
@@ -4609,7 +4621,11 @@ def run_phase2_cpp_system_benchmarks(
             if mode_cli == "verify_dataset":
                 cli_args.extend(["--variant", var])
             j = _run_cpp_cli(exe_path, cli_args)
-            cpp_D, cpp_Z, cpp_V = _load_cpp_out_bin(out_p, 511, b.n_services, b.n_cats)
+            cpp_A: Optional[np.ndarray] = None
+            if mode_cli == "amazon_e2e":
+                cpp_D, cpp_Z, cpp_V, cpp_A = _load_cpp_out_bin(out_p, 511, b.n_services, b.n_cats, include_add=True)
+            else:
+                cpp_D, cpp_Z, cpp_V = _load_cpp_out_bin(out_p, 511, b.n_services, b.n_cats, include_add=False)
 
             py_D_d = rdp.compute_exact_distinct_from_pairs(b.pair_u, b.pair_item, b.pair_day, b.n_services, (7, 30, 90), 511)
             py_D = np.stack([py_D_d[W].T for W in (7, 30, 90)], axis=1)
@@ -4632,13 +4648,28 @@ def run_phase2_cpp_system_benchmarks(
 
             diff_D = int(np.max(np.abs(cpp_D - py_D)))
             diff_Z = int(np.max(np.abs(cpp_Z - py_Z)))
+            diff_A: Optional[int] = None
+            if mode_cli == "amazon_e2e" and cpp_A is not None:
+                AMAZON_CAT_TO_SVC = np.array([4, 0, 0, 1, 3, 0, 4, 1, 0, 3, 1, 1, 2, 3, 3, 4, 4, 2, 4, 0], dtype=np.int8)
+                _, py_clip_m = _aggregate_per_service_counts(
+                    b.cat_u, AMAZON_CAT_TO_SVC[b.cat_id], b.cat_day, b.n_services, 50, cnt_arr=b.cat_cnt
+                )
+                py_A = py_clip_m.T.astype(np.int64)
+                diff_A = int(np.max(np.abs(cpp_A - py_A)))
+                assert diff_A == 0, f"Bit-exact Additive failure on {lbl}: A={diff_A}"
             assert diff_D == 0 and diff_Z == 0 and diff_V == 0, f"Bit-exact failure on {lbl}: D={diff_D}, Z={diff_Z}, V={diff_V}"
             tot_s = float(j["total_s"] if "total_s" in j else j["total_latency_ms"]["total_s"])
-            bitexact_res[lbl] = {
+            rec_be = {
                 "max_diff_D": diff_D, "max_diff_Z": diff_Z, "max_diff_V": diff_V,
                 "peak_rss_mib": float(j["peak_rss_mib"]), "cpp_total_s": tot_s,
             }
-            print(f"  [Bit-Exact] {lbl}: diff=(0,0,0), RSS={j['peak_rss_mib']:.2f} MiB, time={tot_s:.4f}s", flush=True)
+            if diff_A is not None:
+                rec_be["max_diff_A"] = diff_A
+            bitexact_res[lbl] = rec_be
+            if diff_A is not None:
+                print(f"  [Bit-Exact] {lbl}: diff=(0,0,0,0), RSS={j['peak_rss_mib']:.2f} MiB, time={tot_s:.4f}s", flush=True)
+            else:
+                print(f"  [Bit-Exact] {lbl}: diff=(0,0,0), RSS={j['peak_rss_mib']:.2f} MiB, time={tot_s:.4f}s", flush=True)
 
         cr_j = _run_cpp_cli(exe_path, ["--mode", "crash_recovery", "--input", str(ml_bin), "--ckpt-dir", str(CACHE_DIR), "--threads", "16"])
         assert cr_j["bit_exact"] is True and cr_j["crc64_match"] is True and cr_j["idempotent_skipped_days"] == 3
@@ -5143,6 +5174,16 @@ def main() -> None:
         for k, v in cal_dist_base.items()
     }
     ca_clean = {k: v for k, v in curve_aware_res.items() if k not in ("cal_dist_ca_50_50",)}
+
+    # Preserve extended sections generated by companion scripts when re-running E0-E6
+    if out_json.exists():
+        try:
+            prev_ext = json.loads(out_json.read_text(encoding="utf-8")).get("final_rev_extensions", {})
+            for keep_k in ("cross_family_empirical_4ds", "bestd_r4_extensions"):
+                if keep_k in prev_ext and keep_k not in final_ext:
+                    final_ext[keep_k] = prev_ext[keep_k]
+        except Exception:
+            pass
 
     full_results = _json_safe({
         "dataset_meta": ds_meta,

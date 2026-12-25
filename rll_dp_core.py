@@ -1606,7 +1606,7 @@ def fejer_riesz_factorize(q_vec: np.ndarray, n_check: int = 4096) -> Dict[str, A
         Q_rec += 2.0 * c_scale * m_unit[k] * np.cos(float(k) * om)
     spec_rel_err = float(np.max(np.abs(Q_rec - Q_grid)) / max(1e-30, float(np.max(Q_grid))))
     max_pole = float(np.max(np.abs(inside_roots))) if len(inside_roots) > 0 else 0.0
-    mse = float(np.trapezoid(1.0 / Q_grid, om) / (2.0 * math.pi))
+    mse = float(getattr(np, "trapezoid", np.trapz)(1.0 / Q_grid, om) / (2.0 * math.pi))
 
     return {
         "valid": True, "a": a_full, "roots": inside_roots, "max_pole": max_pole,

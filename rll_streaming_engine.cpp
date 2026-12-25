@@ -1690,6 +1690,7 @@ static int run_amazon_e2e(const std::string& in_path, const std::string& out_pat
     std::vector<int64_t> out_D(static_cast<size_t>(T_tot) * 3 * ds.m_svc);
     std::vector<int64_t> out_Z(static_cast<size_t>(T_tot) * 3 * ds.m_svc);
     std::vector<int32_t> out_V(static_cast<size_t>(T_tot) * 3 * ds.n_cats);
+    std::vector<int64_t> out_A(static_cast<size_t>(T_tot) * ds.m_svc);
     std::vector<double> day_ms(T_tot);
 
     int64_t total_add_events = 0;
@@ -1716,6 +1717,7 @@ static int run_amazon_e2e(const std::string& in_path, const std::string& out_pat
         std::memcpy(&out_D[static_cast<size_t>(t) * 3 * ds.m_svc], de.cur_D.data(), sizeof(int64_t) * 3 * ds.m_svc);
         std::memcpy(&out_Z[static_cast<size_t>(t) * 3 * ds.m_svc], de.cur_Z.data(), sizeof(int64_t) * 3 * ds.m_svc);
         std::memcpy(&out_V[static_cast<size_t>(t) * 3 * ds.n_cats], tk.cur_V.data(), sizeof(int32_t) * 3 * ds.n_cats);
+        std::memcpy(&out_A[static_cast<size_t>(t) * ds.m_svc], ad.cur_sum.data(), sizeof(int64_t) * ds.m_svc);
     }
 
     if (!out_path.empty()) {
@@ -1724,6 +1726,7 @@ static int run_amazon_e2e(const std::string& in_path, const std::string& out_pat
         std::fwrite(out_D.data(), sizeof(int64_t), out_D.size(), fp);
         std::fwrite(out_Z.data(), sizeof(int64_t), out_Z.size(), fp);
         std::fwrite(out_V.data(), sizeof(int32_t), out_V.size(), fp);
+        std::fwrite(out_A.data(), sizeof(int64_t), out_A.size(), fp);
         std::fclose(fp);
     }
 
@@ -1738,6 +1741,7 @@ static int run_amazon_e2e(const std::string& in_path, const std::string& out_pat
               << ",\"n_threads\":" << n_threads
               << ",\"n_dist_pairs\":" << ds.n_dist
               << ",\"n_tk_records\":" << ds.n_tk
+              << ",\"n_add_records\":" << ds.n_add
               << ",\"total_raw_events\":" << total_add_events
               << ",\"eval_420d_raw_events\":" << eval_420d_events
               << ",\"eval_420d_s\":" << eval_420d_s
